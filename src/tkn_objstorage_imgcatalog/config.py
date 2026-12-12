@@ -434,7 +434,11 @@ def load_config(
     values = deepcopy(packaged)
     origins = {key: "built-in" for key in flatten(values)}
     loaded = [{"source": "built-in", "schema_version": CONFIG_SCHEMA_VERSION, "migrated": False}]
-    candidates = [(home / "config.yaml", False), (cwd / ".tkn" / "config.yaml", False)]
+    candidates = [(home / "config.yaml", False)]
+    project = cwd / ".tkn" / APPLICATION_ID / "config.yaml"
+    # In the home folder both paths name the same file: read it once, as the user config.
+    if project.resolve() != (home / "config.yaml").resolve():
+        candidates.append((project, False))
     if explicit is not None:
         candidates.append((explicit.expanduser().resolve(), True))
     legacy_active = False

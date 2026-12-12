@@ -99,8 +99,8 @@ def test_sources_mapping_replaces_and_cli_only_overrides_selected_source(tmp_pat
     home = tmp_path / "home/.tkn/azure_blob_note"
     home.mkdir(parents=True)
     write_config(home, {"old": {"conversion": {"lossless": True}}})
-    local = tmp_path / ".tkn"
-    local.mkdir()
+    local = tmp_path / ".tkn/objstorage_imgcatalog"
+    local.mkdir(parents=True)
     write_config(
         local,
         {

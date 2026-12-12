@@ -25,7 +25,10 @@ def test_five_layers_and_origin(tmp_path):
         home / "config.yaml",
         'schema_version: "1.0.0"\nconversion:\n  quality: 60\n  lossless: true\n',
     )
-    write(cwd / ".tkn/config.yaml", 'schema_version: "1.0.0"\nconversion:\n  quality: 70\n')
+    write(
+        cwd / ".tkn/objstorage_imgcatalog/config.yaml",
+        'schema_version: "1.0.0"\nconversion:\n  quality: 70\n',
+    )
     extra = tmp_path / "chosen.yaml"
     write(extra, 'schema_version: "1.0.9"\nconversion:\n  quality: 80\n')
     config = load_config(extra, {"conversion": {"quality": 90}}, home=home, cwd=cwd)
@@ -198,3 +201,16 @@ def test_default_config_init_and_discovery(tmp_path, monkeypatch, capsys):
     assert config.data_root == root / "data/my-obj-storage-1"
     assert config.state_root == root / "state/my-obj-storage-1"
     assert not (root.parent / "objstorage-imgcatalog").exists()
+
+
+def test_previous_working_folder_location_is_not_read(tmp_path):
+    write(tmp_path / ".tkn/config.yaml", "another_application: true\n")
+    config = load_config(home=tmp_path / "user", cwd=tmp_path)
+    assert [item["source"] for item in config.loaded_sources] == ["built-in"]
+
+
+def test_home_folder_reads_the_user_config_once(tmp_path):
+    user = tmp_path / ".tkn/objstorage_imgcatalog/config.yaml"
+    write(user, 'schema_version: "1.0.0"\nconversion:\n  quality: 60\n')
+    config = load_config(home=user.parent, cwd=tmp_path)
+    assert [item["source"] for item in config.loaded_sources] == ["built-in", str(user)]

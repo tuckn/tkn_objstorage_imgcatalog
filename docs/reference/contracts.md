@@ -22,13 +22,15 @@
 
 1. パッケージに同梱した既定値
 2. `~/.tkn/objstorage_imgcatalog/config.yaml`（存在しない場合だけ `~/.tkn/azure_blob_note/config.yaml`）
-3. コマンドを実行したフォルダーの `./.tkn/config.yaml`
+3. コマンドを実行したフォルダーの `./.tkn/objstorage_imgcatalog/config.yaml`
 4. `--config FILE` で明示したファイル
 5. 対応する CLI オプション（`--data-root`、`--state-root`、`import` の `--convert` / `--no-convert`）
 
 各ファイルは個別に検証します。
 優先順位の低いファイルに誤りがある場合、上書きする側が正しくてもエラーになります。
 2 と 3 のファイルは、存在しなければ読み飛ばします。
+前の場所の `./.tkn/config.yaml` は読みません。
+ホームフォルダで実行すると 2 と 3 は同じファイルになるため、2 として1回だけ読みます。
 `--config` で指定したファイルが存在しない場合はエラーになります。
 
 `sources` は source ID をキーにしたマッピングです。

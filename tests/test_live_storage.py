@@ -300,7 +300,7 @@ def test_default_config_check_ignores_cwd_and_creates_no_run(tmp_path, monkeypat
     path = user_root / "config.yaml"
     write_test_config(path, r2=target())
     cwd = tmp_path / "project"
-    write_test_config(cwd / ".tkn/config.yaml", azure=target("azure"))
+    write_test_config(cwd / ".tkn/objstorage_imgcatalog/config.yaml", azure=target("azure"))
     monkeypatch.chdir(cwd)
     monkeypatch.setattr(configuration, "user_root", lambda: user_root)
     forbidden = Mock(side_effect=AssertionError("Unexpected live execution"))
