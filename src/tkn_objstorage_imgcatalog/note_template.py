@@ -30,8 +30,8 @@ def note_template() -> tuple[list[tuple[str, list[str]]], str]:
         fields = YAML(typ="safe").load(header)
     except YAMLError as exc:
         raise AppError("Invalid or duplicate Frontmatter keys in note.md template.") from exc
-    if not isinstance(fields, dict) or "tags" not in fields:
-        raise AppError("note.md template must declare flat fields including tags.")
+    if not isinstance(fields, dict) or "created" not in fields:
+        raise AppError("note.md template must declare flat fields including created.")
     groups = []
     seen = []
     for block in re.split(r"\r?\n[ \t]*\r?\n", header):
@@ -95,9 +95,9 @@ def format_frontmatter(data: CommentedMap) -> str:
     extras = [key for key in values if key not in declared]
     expanded = []
     for comments, keys in groups:
-        if "tags" in keys and extras:
+        if "created" in keys and extras:
             # Keep manually added properties before the common management footer.
-            before, after = keys[: keys.index("tags")], keys[keys.index("tags") :]
+            before, after = keys[: keys.index("created")], keys[keys.index("created") :]
             expanded.append((comments, before))
             expanded.append(("", extras))
             expanded.append(("", after))

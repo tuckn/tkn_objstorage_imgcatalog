@@ -40,6 +40,16 @@ def split_note(text: str) -> tuple[CommentedMap, str]:
     return data, text[match.end() :]
 
 
+def same_note(left: str, right: str) -> bool:
+    """Whether two notes differ at most in how their Frontmatter is written.
+
+    Property order, quotes, comments and the blank lines before the body are layout.
+    """
+    first, first_body = split_note(left)
+    second, second_body = split_note(right)
+    return dict(first) == dict(second) and first_body.lstrip("\r\n") == second_body.lstrip("\r\n")
+
+
 def serialize(data: CommentedMap, body: str) -> str:
     yaml = note_yaml()
     stream = StringIO()
@@ -188,7 +198,10 @@ def render_note(
         data.setdefault("created", record["created_at"])
         data.setdefault("updated", record["updated_at"])
     rendered = format_frontmatter(data) + "\n" + body.lstrip("\r\n")
-    if existing is not None and rendered != existing:
+    if existing is not None and same_note(existing, rendered):
+        # A new layout alone neither rewrites the note nor moves its updated date.
+        return existing
+    if existing is not None:
         data["updated"] = now()
         rendered = format_frontmatter(data) + "\n" + body.lstrip("\r\n")
     return rendered

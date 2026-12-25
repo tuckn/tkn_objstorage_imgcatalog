@@ -32,6 +32,7 @@ type: image
 schemaVersion: "3.0.0"
 title: "photo.webp"
 description: 2026年春の展示会で撮影したブースの全景
+tags: [展示会]
 cover: "3_releases/photo.webp"
 
 # --- Asset identity ---
@@ -41,7 +42,6 @@ assetId: <asset-id>
 url: https://examplestorage.blob.core.windows.net/images/photo.webp
 syncStatus: synced
 
-tags: [展示会]
 created: "2026-10-06T09:00:00+09:00"
 updated: "2026-10-06T09:00:00+09:00"
 noteId: <note-id>
@@ -849,10 +849,11 @@ Frontmatter の項目順、英語の区切りコメント、本文の雛形は�
 順番を変更する場合は、このファイル内の `key:` 行、または空行で区切ったまとまりを移動します。
 Python コードの変更は不要です。
 
-- 既定の順番は、共通項目 → 画像 ID → 原本・取得元 → 公開用画像・生成情報 → ストレージ・同期 → 既存の公開情報 → `tags`・`created`・`updated`・`noteId` です。
+- 既定の順番は、共通項目 → 画像 ID → 原本・取得元 → 公開用画像・生成情報 → ストレージ・同期 → 既存の公開情報 → `created`・`updated`・`noteId` です。共通項目は `type`・`schemaVersion`・`title`・`description`・`tags`・`cover` の順に並べます。
+- 項目の順番・引用符・コメントだけが違う既存ノートは、変わっていないとみなし、書き直しません。順番の変更は、新しいノートと、値か本文が変わって書き直すノートに反映します。
 - テンプレートの `key:` は値の挿入位置です。値や階層構造は書き込みません。区切りコメントには `# --- English label ---` の形式を使います。
 - 存在しない任意項目や、空のまとまりは出力しません。
-- テンプレートにない独自項目は、`tags` の直前に配置します。
+- テンプレートにない独自項目は、`created` の直前に配置します。
 - `status`・`publicUrl`・`publicPath`・`published`・`lastModified` は、存在する場合だけ公開情報のまとまりに配置します。CLI は公開状態や公開日時を推測して追加しません。
 - `category` は出力せず、既存ノートの更新時にも削除します。`nouns`・`domains`・`projects` は空配列だけ削除し、入力済みの値は保持します。
 

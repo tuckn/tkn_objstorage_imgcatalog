@@ -3,6 +3,7 @@ type:
 schemaVersion:
 title:
 description:
+tags:
 cover:
 
 # --- Asset identity ---
@@ -38,7 +39,6 @@ publicPath:
 published:
 lastModified:
 
-tags:
 created:
 updated:
 noteId:
